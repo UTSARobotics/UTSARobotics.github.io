@@ -3,10 +3,11 @@ package main
 import (
 	"database/sql"
 	"fmt"
-	"github.com/gin-gonic/gin"
-	"golang.org/x/crypto/bcrypt"
 	"io"
 	"log"
+
+	"github.com/gin-gonic/gin"
+	"golang.org/x/crypto/bcrypt"
 	_ "modernc.org/sqlite"
 )
 
@@ -22,17 +23,17 @@ func main() {
 	defer db.Close()
 
 	// create table if it does not exists
-	table_create := `
-	CREATE TABLE IF NOT EXISTS users (
-		id INTEGER PRIMARY KEY AUTOINCREMENT
-		username TEXT UNIQUE NOT NULL
-		password TEXT NOT NULL
-	)
-	`
+	// table_create := `
+	// CREATE TABLE IF NOT EXISTS users (
+	// 	id INTEGER PRIMARY KEY AUTOINCREMENT
+	// 	username TEXT UNIQUE NOT NULL
+	// 	password TEXT NOT NULL
+	// )
+	// `
 
-	if _, err := db.Exec(table_create); err != nil {
-		log.Fatal(err)
-	}
+	// if _, err := db.Exec(table_create); err != nil {
+	// 	log.Fatal(err)
+	// }
 
 	router := gin.Default()
 	router.Static("/assets", "./web/pub/assets/")
